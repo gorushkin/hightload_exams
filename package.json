@@ -8,7 +8,7 @@
     "build": "pnpm site:build",
     "site:prepare": "node site/scripts/prepare.mjs",
     "site:dev": "pnpm site:prepare && vitepress dev site",
-    "site:build": "pnpm site:prepare && vitepress build site && node site/scripts/check-dist.mjs",
+    "site:build": "pnpm site:prepare && vitepress build site && node site/scripts/build-sw.mjs && node site/scripts/check-dist.mjs",
     "site:preview": "vitepress preview site"
   },
   "keywords": [],
@@ -16,7 +16,11 @@
   "license": "ISC",
   "packageManager": "pnpm@10.19.0",
   "devDependencies": {
+    "esbuild": "^0.28.2",
     "markdown-it-mathjax3": "^4.3.2",
-    "vitepress": "^1.6.4"
+    "vitepress": "^1.6.4",
+    "workbox-build": "^7.4.1",
+    "workbox-core": "^7.4.1",
+    "workbox-precaching": "^7.4.1"
   }
 }

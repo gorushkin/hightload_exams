@@ -9,10 +9,29 @@ const questions = catalog.blocks.flatMap((block) => block.questions)
 const ready = questions.filter((question) => question.route)
 const pages = [path.join(dist, 'index.html'), ...ready.map((question) => path.join(dist, `${question.route}.html`))]
 const errors = []
+const offlineManifest = JSON.parse(readFileSync(path.join(dist, 'offline-manifest.json'), 'utf8'))
+const offlineUrls = new Set(offlineManifest.map(({ url }) => url))
+
+if (!existsSync(path.join(dist, 'sw.js'))) errors.push('Service worker не создан')
+for (const file of readdirSync(dist, { recursive: true, withFileTypes: true })) {
+  if (!file.isFile()) continue
+  const relative = path.relative(dist, path.join(file.parentPath, file.name)).split(path.sep).join('/')
+  if (/\.pdf$/i.test(relative) || relative === 'sw.js' || relative === 'offline-manifest.json') {
+    if (offlineUrls.has(relative)) errors.push(`Лишний файл в офлайн-копии: ${relative}`)
+    continue
+  }
+  if (!offlineUrls.has(relative)) errors.push(`Файл не попал в офлайн-копию: ${relative}`)
+}
+for (const { url, revision } of offlineManifest) {
+  if (!revision) errors.push(`Нет ревизии для ${url}`)
+  if (!existsSync(path.join(dist, url))) errors.push(`В офлайн-копии отсутствует ${url}`)
+}
 
 if (questions.length !== 22) errors.push(`Ожидалось 22 вопроса, найдено ${questions.length}`)
 
 for (const page of pages) {
+  const relativePage = path.relative(dist, page).split(path.sep).join('/')
+  if (!offlineUrls.has(relativePage)) errors.push(`Страница не попала в офлайн-копию: ${relativePage}`)
   if (!existsSync(page)) {
     errors.push(`Страница не создана: ${path.relative(dist, page)}`)
     continue

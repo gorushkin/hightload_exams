@@ -13,6 +13,7 @@ export default defineConfig({
   base: '/',
   srcDir: '.generated',
   outDir: '../dist',
+  buildConcurrency: 1,
   markdown: { math: true },
   themeConfig: {
     ticketNavigation: publishedTickets(catalog.blocks),
