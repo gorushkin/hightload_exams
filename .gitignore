@@ -1,6 +1,6 @@
 node_modules/
 .netlify/
-dist/
+/dist/
 site/.generated/
 site/.vitepress/cache/
 site/.vitepress/dist/
