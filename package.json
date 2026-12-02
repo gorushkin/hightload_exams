@@ -1,0 +1,22 @@
+{
+  "name": "hightload_exams",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test site/scripts/*.test.mjs",
+    "build": "pnpm site:build",
+    "site:prepare": "node site/scripts/prepare.mjs",
+    "site:dev": "pnpm site:prepare && vitepress dev site",
+    "site:build": "pnpm site:prepare && vitepress build site && node site/scripts/check-dist.mjs",
+    "site:preview": "vitepress preview site"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.19.0",
+  "devDependencies": {
+    "markdown-it-mathjax3": "^4.3.2",
+    "vitepress": "^1.6.4"
+  }
+}

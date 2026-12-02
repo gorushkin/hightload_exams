@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430" role="img" aria-labelledby="title desc">
+<title id="title">Среднее скрывает хвост задержки</title>
+<desc id="desc">Условные 1000 запросов: 980 по 10 миллисекунд и 20 по 1000. Среднее 29,8 миллисекунды, p50 10 миллисекунд, p99 1000 миллисекунд.</desc>
+<rect width="900" height="430" fill="#FFFFFF"/>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#17243A}.title{font-size:23px;font-weight:700}.sub{font-size:15px;fill:#52647A}.tick{font-size:13px;fill:#52647A}.label{font-size:15px;font-weight:600}.big{font-size:19px;font-weight:700}.small{font-size:12px;fill:#52647A}</style>
+<text x="48" y="38" text-anchor="start" class="title">Среднее скрывает хвост задержки</text>
+<text x="48" y="63" text-anchor="start" class="sub">Условные 1000 запросов: 980 × 10 мс, 20 × 1000 мс</text>
+<line x1="105" y1="330.0" x2="790" y2="330.0" stroke="#DDE5EF" stroke-width="1"/>
+<text x="90" y="335" text-anchor="end" class="tick">1</text>
+<line x1="105" y1="251.66666666666669" x2="790" y2="251.66666666666669" stroke="#DDE5EF" stroke-width="1"/>
+<text x="90" y="257" text-anchor="end" class="tick">10</text>
+<line x1="105" y1="173.33333333333334" x2="790" y2="173.33333333333334" stroke="#DDE5EF" stroke-width="1"/>
+<text x="90" y="178" text-anchor="end" class="tick">100</text>
+<line x1="105" y1="95.0" x2="790" y2="95.0" stroke="#DDE5EF" stroke-width="1"/>
+<text x="90" y="100" text-anchor="end" class="tick">1000</text>
+<line x1="105" y1="95" x2="105" y2="330" stroke="#17243A" stroke-width="2"/>
+<line x1="105" y1="330" x2="790" y2="330" stroke="#17243A" stroke-width="2"/>
+<text x="105" y="84" text-anchor="start" class="small">Задержка, мс (лог. шкала)</text>
+<line x1="105.0" y1="330" x2="105.0" y2="335" stroke="#17243A" stroke-width="1"/>
+<text x="105" y="354" text-anchor="middle" class="tick">0</text>
+<line x1="447.5" y1="330" x2="447.5" y2="335" stroke="#17243A" stroke-width="1"/>
+<text x="448" y="354" text-anchor="middle" class="tick">500</text>
+<line x1="790.0" y1="330" x2="790.0" y2="335" stroke="#17243A" stroke-width="1"/>
+<text x="790" y="354" text-anchor="middle" class="tick">1000</text>
+<text x="445" y="390" text-anchor="middle" class="sub">Запросы по возрастанию задержки</text>
+<line x1="105" y1="251.66666666666669" x2="776.3" y2="251.66666666666669" stroke="#2563EB" stroke-width="5"/>
+<line x1="776.3" y1="251.66666666666669" x2="776.3" y2="95.0" stroke="#E05A47" stroke-width="3"/>
+<line x1="776.3" y1="95.0" x2="790" y2="95.0" stroke="#E05A47" stroke-width="5"/>
+<line x1="105" y1="214.51972598069335" x2="790" y2="214.51972598069335" stroke="#0D9488" stroke-width="2" stroke-dasharray="6 5"/>
+<circle cx="445" cy="251.66666666666669" r="5" fill="#2563EB"/>
+<text x="445" y="279" text-anchor="middle" class="label" fill="#2563EB" style="fill:#2563EB">p50 = 10 мс</text>
+<text x="690" y="205" text-anchor="end" class="label" fill="#0D9488" style="fill:#0D9488">среднее = 29,8 мс</text>
+<text x="790" y="115" text-anchor="end" class="label" fill="#E05A47" style="fill:#E05A47">p99 = 1000 мс</text>
+<text x="790" y="136" text-anchor="end" class="small" fill="#E05A47" style="fill:#E05A47">2% медленных запросов</text>
+<text x="50" y="414" text-anchor="start" class="small">p99 зависит от распределения; среднее не описывает медленные запросы.</text>
+</svg>

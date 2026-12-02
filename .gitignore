@@ -1,0 +1,6 @@
+node_modules/
+.netlify/
+dist/
+site/.generated/
+site/.vitepress/cache/
+site/.vitepress/dist/

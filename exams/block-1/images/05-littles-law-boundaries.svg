@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="435" viewBox="0 0 980 435" role="img" aria-labelledby="title desc">
+<title id="title">Закон Литтла: границы измерения</title>
+<desc id="desc">Поток 2000 SQL операций в секунду идёт в очередь, затем занимает соединение из пула, затем обращается в PostgreSQL. Ожидание Wq и удержание соединения S считаются отдельно. Средняя занятость 10 соединений при S 5 миллисекунд.</desc>
+<rect width="980" height="435" fill="#FFFFFF"/>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#17243A}.title{font-size:23px;font-weight:700}.sub{font-size:15px;fill:#52647A}.tick{font-size:13px;fill:#52647A}.label{font-size:15px;font-weight:600}.big{font-size:19px;font-weight:700}.small{font-size:12px;fill:#52647A}</style>
+<text x="48" y="38" text-anchor="start" class="title">Закон Литтла: выберите границу</text>
+<text x="48" y="63" text-anchor="start" class="sub">Один и тот же поток: X = 2000 SQL-операций/с</text>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#52647A"/></marker></defs>
+<rect x="50" y="115" width="160" height="130" rx="14" fill="#F6F9FC" stroke="#DDE5EF"/>
+<rect x="265" y="115" width="165" height="130" rx="14" fill="#EAF1FF" stroke="#DDE5EF"/>
+<rect x="485" y="115" width="230" height="130" rx="14" fill="#E8F7F4" stroke="#DDE5EF"/>
+<rect x="770" y="115" width="160" height="130" rx="14" fill="#F6F9FC" stroke="#DDE5EF"/>
+<line x1="210" y1="180" x2="260" y2="180" stroke="#52647A" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="430" y1="180" x2="480" y2="180" stroke="#52647A" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="715" y1="180" x2="765" y2="180" stroke="#52647A" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="130" y="160" text-anchor="middle" class="big">API</text>
+<text x="130" y="190" text-anchor="middle" class="sub">SQL-вызовы</text>
+<text x="347" y="157" text-anchor="middle" class="big">Очередь</text>
+<text x="347" y="190" text-anchor="middle" class="sub">ожидание Wq</text>
+<text x="600" y="150" text-anchor="middle" class="big">Пул соединений</text>
+<text x="600" y="180" text-anchor="middle" class="sub">20 слотов</text>
+<text x="600" y="207" text-anchor="middle" class="label" fill="#0D9488" style="fill:#0D9488">10 заняты в среднем</text>
+<text x="850" y="165" text-anchor="middle" class="big">PostgreSQL</text>
+<text x="850" y="197" text-anchor="middle" class="sub">обработка</text>
+<line x1="265" y1="268" x2="430" y2="268" stroke="#2563EB" stroke-width="3"/>
+<line x1="265" y1="260" x2="265" y2="276" stroke="#2563EB" stroke-width="3"/>
+<line x1="430" y1="260" x2="430" y2="276" stroke="#2563EB" stroke-width="3"/>
+<text x="347" y="298" text-anchor="middle" class="label" fill="#2563EB" style="fill:#2563EB">Lq = X × Wq</text>
+<line x1="485" y1="268" x2="930" y2="268" stroke="#0D9488" stroke-width="3"/>
+<line x1="485" y1="260" x2="485" y2="276" stroke="#0D9488" stroke-width="3"/>
+<line x1="930" y1="260" x2="930" y2="276" stroke="#0D9488" stroke-width="3"/>
+<text x="707" y="298" text-anchor="middle" class="label" fill="#0D9488" style="fill:#0D9488">Lbusy = X × S</text>
+<text x="707" y="320" text-anchor="middle" class="small">2000/с × 0,005 с = 10</text>
+<line x1="265" y1="340" x2="930" y2="340" stroke="#17243A" stroke-width="2"/>
+<line x1="265" y1="334" x2="265" y2="347" stroke="#17243A" stroke-width="2"/>
+<line x1="930" y1="334" x2="930" y2="347" stroke="#17243A" stroke-width="2"/>
+<text x="597" y="372" text-anchor="middle" class="big">L = X × (Wq + S)</text>
+<text x="597" y="396" text-anchor="middle" class="small">Полная latency API не равна времени удержания соединения.</text>
+</svg>
