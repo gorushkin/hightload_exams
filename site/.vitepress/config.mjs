@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitepress'
+import { publishedTickets } from './theme/ticket-navigation.mjs'
 
 const catalogPath = fileURLToPath(new URL('../.generated/catalog.json', import.meta.url))
 const catalog = JSON.parse(readFileSync(catalogPath, 'utf8'))
@@ -14,6 +15,7 @@ export default defineConfig({
   outDir: '../dist',
   markdown: { math: true },
   themeConfig: {
+    ticketNavigation: publishedTickets(catalog.blocks),
     nav: [{ text: 'Все билеты', link: '/' }],
     sidebar: catalog.blocks.map((block) => ({
       text: `Блок ${block.number}. ${block.title}`,
